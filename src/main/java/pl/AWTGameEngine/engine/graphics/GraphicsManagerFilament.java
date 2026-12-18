@@ -82,11 +82,8 @@ public class GraphicsManagerFilament extends GraphicsManager3D {
     }
 
     public void disposeEntity(Engine engine, int entity) {
-        engine.getTransformManager().destroy(entity);
-        engine.getRenderableManager().destroy(entity);
-        engine.getEntityManager().destroy(entity);
-        engine.destroyEntity(entity);
         panel.getFilamentScene().removeEntity(entity);
+        engine.destroyEntity(entity);
     }
 
     private void prepareCamera(View view) {

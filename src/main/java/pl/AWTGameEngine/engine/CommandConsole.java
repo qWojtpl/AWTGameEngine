@@ -12,6 +12,7 @@ import java.util.*;
 public class CommandConsole {
 
     private static final List<ParentCommand> commands = new ArrayList<>();
+    private static boolean scannerAvailable = false;
 
     public static void execute(String text) {
         String[] pipes = text.split(" : ");
@@ -185,9 +186,13 @@ public class CommandConsole {
 
             }
         }).start();
+        scannerAvailable = true;
     }
 
     public static void pass() {
+        if(!scannerAvailable) {
+            return;
+        }
         System.out.print("> ");
     }
 

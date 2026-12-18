@@ -15,6 +15,7 @@ public class FilamentGUIManager {
     private int guiEntity = -1;
     private VertexBuffer guiVertexBuffer;
     private IndexBuffer guiIndexBuffer;
+    private @SuppressWarnings("FieldCanBeLocal") Material guiMaterial; // this must be saved that way to ensure GC don't clean this up, which results in app crash
     private MaterialInstance guiMaterialInstance;
     private Texture guiTexture;
     private byte[] guiPixelBuffer;
@@ -82,10 +83,11 @@ public class FilamentGUIManager {
             throw new IllegalStateException("Cannot compile material: GuiMaterial");
         }
 
-        guiMaterialInstance = new Material.Builder()
+        guiMaterial = new Material.Builder()
                 .payload(materialPackage.getBuffer())
-                .build(engine)
-                .createInstance();
+                .build(engine);
+
+        guiMaterialInstance = guiMaterial.createInstance();
 
         float[] vertices = {
                 -1.0f, -1.0f, 0.0f,   0.0f, 0.0f,

@@ -14,6 +14,7 @@ import java.util.logging.*;
 public class Logger {
 
     private static final int TABLE_SIZE = 100;
+    private static final int CLASS_NAME_SPACES = 26;
     private static int level = 0;
     private static boolean append = false;
     private static boolean logFile = false;
@@ -63,7 +64,7 @@ public class Logger {
             }
             String[] split = Thread.currentThread().getStackTrace()[stackTraceIndex].getClassName().split("\\.");
             className = " [" + split[split.length - 1] + "]";
-            className = TextUtils.getSpaces(className, 20) + className;
+            className = TextUtils.getSpaces(className, CLASS_NAME_SPACES) + className;
         }
         prefix = prefix + TextUtils.getSpaces(prefix, 8);
         String output = getTimeString() + className + " ";

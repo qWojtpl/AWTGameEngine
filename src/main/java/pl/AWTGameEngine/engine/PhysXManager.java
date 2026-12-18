@@ -5,7 +5,9 @@ import physx.common.*;
 import physx.cooking.PxCookingParams;
 import physx.physics.*;
 import pl.AWTGameEngine.components.physics.Vehicle;
-import pl.AWTGameEngine.objects.RaycastResult;
+import pl.AWTGameEngine.exceptions.DuplicateMaterialException;
+import pl.AWTGameEngine.objects.physics.PhysicsMaterial;
+import pl.AWTGameEngine.objects.physics.RaycastResult;
 import pl.AWTGameEngine.objects.transform.Vector3;
 import pl.AWTGameEngine.scenes.Scene;
 
@@ -28,7 +30,7 @@ public final class PhysXManager {
     private final PxShapeFlags shapeFlags;
     private final PxShapeFlags triggerShapeFlags;
     private final HashMap<Scene, PhysXScene> scenes = new HashMap<>();
-    private PxMaterial defaultMaterial;
+    private final HashMap<String, PhysicsMaterial> physicsMaterials = new HashMap<>();
 
     PhysXManager() {
         allocator = new PxDefaultAllocator();
@@ -44,7 +46,7 @@ public final class PhysXManager {
 
     public void init() {
         Logger.info("PhysX loaded, version " + getVersionString());
-        defaultMaterial = physics.createMaterial(0.5f, 0.5f, 0.5f);
+        createMaterial(new PhysicsMaterial("DefaultMaterial", 0.5f, 0.5f, 0.5f));
     }
 
     public void createPhysXScene(Scene scene) {
@@ -74,6 +76,14 @@ public final class PhysXManager {
 
     public void registerVehicle(Scene scene, Vehicle vehicle) {
         scenes.get(scene).vehicles.add(vehicle);
+    }
+
+    public void createMaterial(PhysicsMaterial material) {
+        if(physicsMaterials.containsKey(material.getName())) {
+            throw new DuplicateMaterialException(material.getName());
+        }
+        material.setPxMaterial(physics.createMaterial(material.getStaticFriction(), material.getDynamicFriction(), material.getRestitution()));
+        physicsMaterials.put(material.getName(), material);
     }
 
     private String getVersionString() {
@@ -108,8 +118,12 @@ public final class PhysXManager {
         return this.cookingParams;
     }
 
+    public PhysicsMaterial getMaterial(String name) {
+        return physicsMaterials.get(name);
+    }
+
     public PxMaterial getDefaultMaterial() {
-        return this.defaultMaterial;
+        return getMaterial("DefaultMaterial").getPxMaterial();
     }
 
     public void cleanup() {
@@ -117,7 +131,10 @@ public final class PhysXManager {
         for(PhysXScene physXScene : scenes.values()) {
             physXScene.destroy();
         }
-        defaultMaterial.release();
+        for(PhysicsMaterial material : physicsMaterials.values()) {
+            material.getPxMaterial().release();
+        }
+        physicsMaterials.clear();
         cpuDispatcher.destroy();
         physics.release();
         cookingParams.destroy();

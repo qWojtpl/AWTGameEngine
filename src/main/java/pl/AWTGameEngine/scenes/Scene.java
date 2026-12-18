@@ -7,6 +7,7 @@ import pl.AWTGameEngine.engine.*;
 import pl.AWTGameEngine.engine.deserializers.PrefabDeserializer;
 import pl.AWTGameEngine.engine.enums.RenderEngine;
 import pl.AWTGameEngine.engine.panels.PanelObject;
+import pl.AWTGameEngine.exceptions.DuplicateMaterialException;
 import pl.AWTGameEngine.exceptions.PrefabAlreadyExistsException;
 import pl.AWTGameEngine.exceptions.scenes.GameObjectAddToSceneException;
 import pl.AWTGameEngine.objects.GameObject;
@@ -82,7 +83,7 @@ public class Scene {
 
     public void addMaterial(Material material) {
         if(materials.containsKey(material.getName())) {
-            throw new RuntimeException("Material already exists!");
+            throw new DuplicateMaterialException(material.getName());
         }
         Logger.info("Created material: " + material.getName());
         this.materials.put(material.getName(), material);

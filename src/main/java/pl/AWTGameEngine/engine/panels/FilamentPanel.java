@@ -32,6 +32,7 @@ public class FilamentPanel extends Panel3D implements PanelObject {
     private boolean initialized = false;
 
     // Filament
+    private @SuppressWarnings("FieldCanBeLocal") NativeSurface nativeSurface;
     private Engine engine;
     private io.github.erkko68.filament.Scene filamentScene;
     private SwapChain swapChain;
@@ -242,7 +243,8 @@ public class FilamentPanel extends Panel3D implements PanelObject {
         MaterialBuilder.Companion.init();
 
         renderer = engine.createRenderer();
-        swapChain = engine.createSwapChain(new NativeSurface(FilamentHelper.getHWND(canvas)), 0L);
+        nativeSurface = new NativeSurface(FilamentHelper.getHWND(canvas));
+        swapChain = engine.createSwapChain(nativeSurface, 0L);
 
         filamentScene = engine.createScene();
 

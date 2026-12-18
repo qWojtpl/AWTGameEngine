@@ -1,4 +1,4 @@
-package pl.AWTGameEngine.objects;
+package pl.AWTGameEngine.objects.physics;
 
 import pl.AWTGameEngine.objects.transform.Vector3;
 

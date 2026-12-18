@@ -4,7 +4,7 @@ import physx.physics.*;
 import physx.support.PxArray_PxContactPairPoint;
 import pl.AWTGameEngine.components.physics.RigidBody;
 import pl.AWTGameEngine.components.base.ObjectComponent;
-import pl.AWTGameEngine.objects.ContactPoint;
+import pl.AWTGameEngine.objects.physics.ContactPoint;
 import pl.AWTGameEngine.objects.GameObject;
 import pl.AWTGameEngine.objects.transform.Vector3;
 import pl.AWTGameEngine.scenes.Scene;
