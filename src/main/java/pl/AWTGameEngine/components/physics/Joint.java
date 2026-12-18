@@ -7,7 +7,7 @@ import physx.extensions.PxRevoluteJoint;
 import pl.AWTGameEngine.annotations.components.types.Component3D;
 import pl.AWTGameEngine.annotations.methods.FromXML;
 import pl.AWTGameEngine.components.base.ObjectComponent;
-import pl.AWTGameEngine.engine.PhysXManager;
+import pl.AWTGameEngine.engine.physics.PhysXManager;
 import pl.AWTGameEngine.objects.GameObject;
 
 public abstract class Joint extends ObjectComponent {

@@ -5,7 +5,7 @@ import javafx.scene.web.WebView;
 import pl.AWTGameEngine.Dependencies;
 import pl.AWTGameEngine.components.base.ObjectComponent;
 import pl.AWTGameEngine.engine.Logger;
-import pl.AWTGameEngine.engine.PhysXManager;
+import pl.AWTGameEngine.engine.physics.PhysXManager;
 import pl.AWTGameEngine.engine.graphics.WebGraphicsManager;
 import pl.AWTGameEngine.engine.helpers.FXHelper;
 import pl.AWTGameEngine.objects.render.Camera;

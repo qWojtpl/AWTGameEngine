@@ -1,4 +1,4 @@
-package pl.AWTGameEngine.engine;
+package pl.AWTGameEngine.engine.physics;
 
 import physx.physics.*;
 import physx.support.PxArray_PxContactPairPoint;

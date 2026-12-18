@@ -7,6 +7,7 @@ import pl.AWTGameEngine.engine.*;
 import pl.AWTGameEngine.engine.enums.RenderEngine;
 import pl.AWTGameEngine.engine.helpers.SteamHelper;
 import pl.AWTGameEngine.engine.loops.*;
+import pl.AWTGameEngine.engine.physics.PhysXManager;
 import pl.AWTGameEngine.engine.steam.SteamManager;
 import pl.AWTGameEngine.objects.render.Sprite;
 import pl.AWTGameEngine.scenes.SceneLoader;

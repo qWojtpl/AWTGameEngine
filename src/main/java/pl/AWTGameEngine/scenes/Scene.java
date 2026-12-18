@@ -7,6 +7,7 @@ import pl.AWTGameEngine.engine.*;
 import pl.AWTGameEngine.engine.deserializers.PrefabDeserializer;
 import pl.AWTGameEngine.engine.enums.RenderEngine;
 import pl.AWTGameEngine.engine.panels.PanelObject;
+import pl.AWTGameEngine.engine.physics.PhysXManager;
 import pl.AWTGameEngine.exceptions.DuplicateMaterialException;
 import pl.AWTGameEngine.exceptions.PrefabAlreadyExistsException;
 import pl.AWTGameEngine.exceptions.scenes.GameObjectAddToSceneException;

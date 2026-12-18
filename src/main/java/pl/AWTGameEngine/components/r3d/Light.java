@@ -5,7 +5,7 @@ import pl.AWTGameEngine.annotations.components.types.FilamentComponent;
 import pl.AWTGameEngine.annotations.methods.FromXML;
 import pl.AWTGameEngine.annotations.methods.SaveState;
 import pl.AWTGameEngine.components.base.ObjectComponent;
-import pl.AWTGameEngine.engine.graphics.GraphicsManagerFilament;
+import pl.AWTGameEngine.engine.graphics.filament.GraphicsManagerFilament;
 import pl.AWTGameEngine.engine.panels.FilamentPanel;
 import pl.AWTGameEngine.objects.ColorObject;
 import pl.AWTGameEngine.objects.GameObject;

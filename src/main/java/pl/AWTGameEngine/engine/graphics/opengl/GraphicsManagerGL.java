@@ -1,4 +1,4 @@
-package pl.AWTGameEngine.engine.graphics;
+package pl.AWTGameEngine.engine.graphics.opengl;
 
 import com.jogamp.opengl.GL;
 import com.jogamp.opengl.GL4;
@@ -9,6 +9,7 @@ import pl.AWTGameEngine.Dependencies;
 import pl.AWTGameEngine.engine.Logger;
 import pl.AWTGameEngine.engine.Shaders;
 import pl.AWTGameEngine.engine.deserializers.models.ModelLoader;
+import pl.AWTGameEngine.engine.graphics.GraphicsManager3D;
 import pl.AWTGameEngine.engine.helpers.MatrixHelper;
 import pl.AWTGameEngine.engine.helpers.SkyboxHelper;
 import pl.AWTGameEngine.engine.panels.PanelGL;

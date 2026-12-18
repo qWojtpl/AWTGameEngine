@@ -2,7 +2,7 @@ package pl.AWTGameEngine.engine.panels;
 
 import pl.AWTGameEngine.components.base.ObjectComponent;
 import pl.AWTGameEngine.engine.Logger;
-import pl.AWTGameEngine.engine.PhysXManager;
+import pl.AWTGameEngine.engine.physics.PhysXManager;
 import pl.AWTGameEngine.engine.graphics.GraphicsManager;
 import pl.AWTGameEngine.objects.render.Camera;
 import pl.AWTGameEngine.scenes.Scene;
